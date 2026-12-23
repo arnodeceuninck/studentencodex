@@ -22,8 +22,8 @@ title: Codex
 email: arnodece@gmail.com
 lang: nl
 description: De liederen uit de Antwerpse Codex en de oude Rode Codex, om op te zoeken en mee te zingen. Werkt ook zonder internet.
-baseurl: "/studentencodex" # the subpath of your site, e.g. /blog
-url: "https://arnodeceuninck.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+baseurl: "" # the site has its own domain, see CNAME
+url: "https://codex.arnodece.com"
 #twitter_username: jekyllrb
 github_username:  arnodeceuninck
 

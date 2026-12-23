@@ -117,7 +117,7 @@ if ('serviceWorker' in navigator) {
 
 // ---------- bezoeken tellen, zonder cookies ----------
 // Robots bewegen, tikken of typen niet; zo tellen ze niet als mensen mee.
-if (location.hostname === 'arnodeceuninck.github.io') {
+if (location.hostname === 'codex.arnodece.com') {
   const send = message => fetch('https://status.arnodece.com/visit', {method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true,
     body: JSON.stringify({...message, driven: navigator.webdriver})}).catch(() => {});
   const signs = ['pointermove', 'touchstart', 'keydown', 'wheel'];

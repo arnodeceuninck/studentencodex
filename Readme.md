@@ -1,7 +1,7 @@
 # studentencodex
 Een statische website voor verschillende codices van Antwerpen. 
 
-Het is een statische site gemaakt met het Jekyll framework. De site is te vinden op https://arnodeceuninck.github.io/studentencodex/.
+Het is een statische site gemaakt met het Jekyll framework. De site is te vinden op https://codex.arnodece.com/.
 
 Alle liederen van de oude rode codex zijn te vinden (en indien nodig te bewerken) in de `_rodex_oud` folder, die van de Antwerpse codex in de `_antwerpse` folder. 
 
@@ -13,7 +13,7 @@ Enkele dingen waar je rekening mee moet houden:
 - Nieuwe regels in markdown worden ofwel aangegeven met één lege regel tussen, ofwel twee spaties op het einde van de voorgaande regel. Het scriptje `automation/space_addr/convert.py` voegt dit overal toe waar dat niet het geval is. 
 
 ## Lokaal draaien
-Om de site lokaal te draaien, moet je eerst Jekyll installeren. Dit kan je doen met `gem install jekyll bundler`. Daarna kan je de site lokaal draaien met `bundle exec jekyll serve`. De site is dan te vinden op http://localhost:4000/studentencodex/. Dit genereert de nodiges statische bestanden, waaronder de `codices.json` die gebruikt wordt door de mobiele app.
+Om de site lokaal te draaien, moet je eerst Jekyll installeren. Dit kan je doen met `gem install jekyll bundler`. Daarna kan je de site lokaal draaien met `bundle exec jekyll serve`. De site is dan te vinden op http://localhost:4000/. Dit genereert de nodiges statische bestanden, waaronder de `codices.json` die gebruikt wordt door de mobiele app.
 
 Als je naar github pusht, wordt de site automatisch gegenereerd en gepusht naar de `gh-pages` branch.
 
