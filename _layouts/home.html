@@ -1,55 +1,38 @@
 ---
 layout: base
 ---
+<header class="app-bar">
+  <button class="icon-button" id="menu-button" type="button" aria-label="Kies een codex" aria-haspopup="dialog">{% include icon.html name="menu" %}</button>
+  <h1 class="app-title" id="book-title">All Codices</h1>
+</header>
 
-<div class="home">
-    {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
-    {%- endif -%}
+<dialog class="drawer" id="menu" aria-label="Menu">
+  <nav>
+    <button type="button" data-book="all_codices" aria-current="true">All Codices</button>
+    <button type="button" data-book="antwerpse">Antwerpse Codex</button>
+    <button type="button" data-book="rodex_oud">Rodex Oud</button>
+    <hr>
+    <a href="{{ '/iphone/' | relative_url }}">Op je iPhone zetten</a>
+    <a href="https://play.google.com/store/apps/details?id=com.arnodeceuninck.codex">Android-app</a>
+    <a href="{{ '/about/' | relative_url }}">About</a>
+  </nav>
+  <p class="saved" id="saved" hidden>Alle liederen staan op dit toestel, ook zonder internet.<br>Versie van {{ site.time | date: "%-d/%-m/%Y" }}.</p>
+</dialog>
 
-    {{ content }}
-
-    <form>
-        <div class="btn-group d-flex" role="group" aria-label="Basic example">
-            <button type="button" class="btn btn-secondary" data-category="antwerpse" id="antwerpse-selector">Antwerpse Codex</button>
-            <button type="button" class="btn btn-light" data-category="rodex_oud" id="rodex_oud-selector">Rodex (Oud)</button>
-        </div>
-    </form></br>
-
-    <!-- Html Elements for Search Antwerpse Codex -->
-
-    <script src="assets/js/search.js"></script>
-
-    <div id="search-container">
-        <input class="form-control" type="search" id="search-input" onkeyup="mySearch()" placeholder="Search...">
-        <ul id="results-container"></ul>
-    </div>
-
-    <script src="assets/js/search.js"></script>
-
-    <table id="search-table" class="table table-hover">
-        <tbody>
-
-        {%- for song in site.antwerpse -%}
-        <tr scope="row" role="button" data-category="antwerpse" onclick="window.location='{{ song.url | relative_url }}';">
-            <td>{{ song.title | escape }}</td>
-            <td>{{ song.page }}</td>
-            <input type="hidden" name="category" value="antwerpse">
-        </tr>
-        {%- endfor -%}
-
-        {%- for song in site.rodex_oud -%}
-        <tr scope="row" role="button" data-category="rodex_oud" onclick="window.location='{{ song.url | relative_url }}';" style="display:none;">
-            <td>{{ song.title | escape }}</td>
-            <td>{{ song.page }}</td>
-            <input type="hidden" name="category" value="rodex_oud">
-        </tr>
-        {%- endfor -%}
-
-        </tbody>
-    </table>
-
-    <script src="assets/js/codex-toggle-btns.js"></script>
-
-</div>
-
+<main class="body">
+  {{ content }}
+  <div class="search">
+    {% include icon.html name="search" %}
+    <input id="search" type="search" placeholder="Search Songs" aria-label="Search Songs" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+    <button class="icon-button" id="clear" type="button" aria-label="Wis de zoekopdracht" hidden>{% include icon.html name="clear" %}</button>
+  </div>
+  <ul class="songs" id="songs">
+    {%- for song in site.antwerpse %}
+    <li data-book="antwerpse"><a href="{{ song.url | relative_url }}"><span>{{ song.title | escape }}</span><span class="number">{{ song.page }}</span></a></li>
+    {%- endfor %}
+    {%- for song in site.rodex_oud %}
+    <li data-book="rodex_oud"><a href="{{ song.url | relative_url }}"><span>{{ song.title | escape }}</span><span class="number">{{ song.page }}</span></a></li>
+    {%- endfor %}
+  </ul>
+  <p class="nothing" id="nothing" role="status" hidden>Geen liederen gevonden</p>
+</main>

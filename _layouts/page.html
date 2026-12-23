@@ -1,14 +1,10 @@
 ---
 layout: base
 ---
-<article class="post">
-
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title | escape }}</h1>
-  </header>
-
-  <div class="post-content">
-    {{ content }}
-  </div>
-
-</article>
+<header class="app-bar">
+  <a class="icon-button" id="back" href="{{ '/' | relative_url }}" aria-label="Terug">{% include icon.html name="back" %}</a>
+  <h1 class="app-title">{{ page.title | escape }}</h1>
+</header>
+<main class="body text">
+{{ content }}
+</main>

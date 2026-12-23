@@ -30,8 +30,17 @@ De repo van de app: https://github.com/arnodeceuninck/studentencodex-app
 Gewoon een nieuw bestand toevoegen, bv. in de `_antwerpse` folder. Neem een kijkje naar de andere bestanden in die folder om te weten hoe je het bestand moet opbouwen. 
 
 ## Andere codices toevoegen
-Als je een andere codices wil toevoegen, maak je een nieuwe folder `_{codex_naam}` en voeg je deze ook toe in de `_config.yml` file. Vergeet ook niet `codices.json` en `_layouts/home.html` aan te passen. In de mobiele app ga je ook nog iets klein moeten aanpassen. 
+Als je een andere codices wil toevoegen, maak je een nieuwe folder `_{codex_naam}` en voeg je deze ook toe in de `_config.yml` file. Vergeet ook niet `codices.json` en `_layouts/home.html` (het menu en de lijst) aan te passen. In de mobiele app ga je ook nog iets klein moeten aanpassen. 
+
+## Uitzicht
+De website volgt het uitzicht van de mobiele app: dezelfde rode balk, hetzelfde menu om een codex te kiezen, dezelfde lijst en dezelfde liedpagina. De kleuren en maten staan in `assets/css/style.css`, de pagina's in `_layouts`. Verander je iets aan het uitzicht van de app, pas het dan hier ook aan.
 
 ## Zoekfunctie
-- Old search: https://blog.webjeda.com/instant-jekyll-search/ (didn't allow show all by default, allowed searchin in content)\
-- Current search: https://www.w3schools.com/howto/howto_js_filter_table.asp (only searches title and page number (voorkomt dat we alle liedjes moeten inladen om de pagina te laden (gebruikt veel 4g anders)))
+Zoekt net als de app in de titel, het paginanummer en de tekst. De teksten komen uit `codices.json` (ongeveer 230 kB gecomprimeerd) en worden pas opgehaald als iemand begint te zoeken.
+
+## Zonder internet
+`sw.js` (een service worker) bewaart de site en `codices.json` op het toestel. Op een iPhone kan je de site op je beginscherm zetten en als app gebruiken, zie de pagina `/iphone/`.
+
+- Liederen aanpassen of toevoegen gaat zoals altijd: push naar GitHub. Elke publicatie krijgt een nieuw versienummer, en toestellen halen de nieuwe versie op zodra ze internet hebben en de codex openen. Reken op een tiental minuten na het pushen.
+- Voeg je een nieuw bestand toe aan de site zelf (geen lied), zet het dan ook bij `FILES` in `sw.js`.
+- Zonder internet wordt een lied ingevuld in `lied.html`. Die gebruikt dezelfde layout als de gewone liedpagina, `_layouts/song.html`.

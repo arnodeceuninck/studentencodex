@@ -1,26 +1,19 @@
 ---
 layout: base
 ---
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
-
-  <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    <p class="post-meta">
-      {%- if page.page -%}<span>Pagina: {{page.page}}</span></br>{%- endif -%}
-      {%- if page.author -%}<span>Auteur: {{page.author}}</span></br>{%- endif -%}
-      {%- if page.note -%}<span>Note: {{page.note}}</span></br>{%- endif -%}
-      {%- if page.melodie -%}<span>Note: {{page.melodie}}</span></br>{%- endif -%}
-    </p>
-
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
-    {{ content }}
-  </div>
-
-  {%- if site.disqus.shortname -%}
-    {%- include disqus_comments.html -%}
-  {%- endif -%}
-
-  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
-</article>
+{%- comment -%} sw.js fills in this same page for songs that are opened offline. Keep the markers. {%- endcomment -%}
+<header class="app-bar">
+  <a class="icon-button" id="back" href="{{ '/' | relative_url }}" aria-label="Terug">{% include icon.html name="back" %}</a>
+  <p class="app-title">{{ page.title | escape }}</p>
+  <!--recording-->{% if page.recording %}<a class="icon-button" href="{{ page.recording | escape }}" target="_blank" rel="noopener" aria-label="Beluister een opname">{% include icon.html name="headphones" %}</a>{% endif %}<!--/recording-->
+</header>
+<main class="body song" id="song">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="meta"><!--meta-->
+    {%- if page.page %}<span>Pagina: {{ page.page | escape }}</span>{% endif -%}
+    {%- if page.melodie %}<span>Melodie: {{ page.melodie | escape }}</span>{% endif -%}
+    {%- if page.author %}<span>Auteur: {{ page.author | escape }}</span>{% endif -%}
+    {%- if page.note %}<span>Note: {{ page.note | escape }}</span>{% endif -%}
+  <!--/meta--></p>
+  <div class="text"><!--content-->{{ content }}<!--/content--></div>
+</main>

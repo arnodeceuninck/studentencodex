@@ -15,4 +15,6 @@ Digitaliseren teksten: Benjamin Vandersmissen\
 Website: Arno Deceuninck
 
 
+Bezoeken aan deze site worden geteld zonder cookies.
+
 Deze app is onafhankelijk van de uitgevers van de codices. Kleine verschillen in liederen zijn mogelijk.
