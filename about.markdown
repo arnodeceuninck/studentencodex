@@ -12,7 +12,7 @@ Uitgave rodex: K.D.A.
 
 
 Digitaliseren teksten: Benjamin Vandersmissen\
-Website: Arno Deceuninck
+Website en app: Arno Deceuninck
 
 
 Bezoeken aan deze site worden geteld zonder cookies.
