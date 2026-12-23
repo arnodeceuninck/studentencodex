@@ -4,7 +4,9 @@ title: Op je iPhone zetten
 permalink: /iphone/
 ---
 
-Zet de codex op je beginscherm. Hij opent dan als een gewone app en werkt ook zonder internet.
+De codex staat niet in de App Store. Apple vraagt daar ongeveer 100 euro per jaar voor, en dat vind ik te veel voor een gratis app.
+
+Je kan de codex wel op je beginscherm zetten. Hij opent dan als een gewone app en werkt ook zonder internet.
 
 1. Open deze site in Safari.
 2. Tik op de deelknop (het vierkantje met de pijl omhoog). Zie je die niet, tik dan eerst op de drie puntjes.
